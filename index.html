@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<title>ATHI AI INFINITY</title>
+<style>
+:root{--bg:#090d18;--panel:#111827;--panel2:#172235;--text:#eef3ff;--muted:#9aa9c2;--line:#26344b;--accent:#7c5cff;--accent2:#22d3ee;--user:#263b63;--good:#34d399}
+body.light{--bg:#f3f6fc;--panel:#fff;--panel2:#edf2fb;--text:#172033;--muted:#61708a;--line:#dce4f0;--user:#e3edff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;background:var(--accent);color:white;font-weight:650}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.5;cursor:not-allowed}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.side{background:var(--panel);border-right:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:14px}.brand{font-size:21px;font-weight:850;letter-spacing:.3px}.brand span{color:var(--accent2)}.tag{color:var(--muted);font-size:12px;margin-top:-12px}.nav button{width:100%;text-align:left;margin:4px 0;background:transparent;color:var(--muted)}.nav button.active,.nav button:hover{background:var(--panel2);color:var(--text)}.sidebottom{margin-top:auto;color:var(--muted);font-size:12px}
+.main{min-width:0;display:flex;flex-direction:column}.top{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:var(--bg)}.topright{display:flex;gap:8px;align-items:center}.pill{border:1px solid var(--line);border-radius:30px;padding:5px 10px;color:var(--muted);font-size:12px}
+.page{display:none;padding:26px;max-width:1100px;width:100%;margin:0 auto}.page.active{display:block}.hero{padding:28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(125deg,var(--panel),var(--panel2));}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 12px}.gradient{background:linear-gradient(90deg,var(--accent2),#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px}.card h3{margin:5px 0}.icon{font-size:25px}.chatbox{height:min(62vh,620px);min-height:340px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px}.msg{max-width:88%;padding:13px 15px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.ai{align-self:flex-start;background:var(--panel2);border:1px solid var(--line)}.msg.user{align-self:flex-end;background:var(--user)}.msg small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}.composer{display:flex;gap:8px;margin-top:12px}.composer textarea{flex:1;resize:vertical;min-height:52px;max-height:160px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:13px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field input,.field textarea,.field select,select,input,textarea{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px;width:100%}.field textarea{min-height:100px}.field label{font-weight:650}.small{font-size:12px}.answer{white-space:pre-wrap;background:var(--panel2);border:1px solid var(--line);padding:16px;border-radius:14px;margin-top:12px}.notice{border-left:3px solid #f59e0b;padding:10px 13px;background:var(--panel2);color:var(--muted);border-radius:8px;font-size:13px}.suggestions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.suggestions button{font-size:12px}.hide{display:none!important}
+@media(max-width:760px){.app{grid-template-columns:1fr}.side{padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}.side .brand{font-size:18px}.side .tag,.sidebottom{display:none}.nav{display:flex;overflow:auto;gap:4px}.nav button{white-space:nowrap;width:auto;padding:8px 11px}.top{height:55px;padding:0 14px}.page{padding:16px}.chatbox{min-height:45vh}.msg{max-width:96%}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand">⚡ ATHI AI <span>INFINITY</span></div><div class="tag">Your learning and creativity companion</div>
+ <nav class="nav">
+  <button class="active" data-page="home">⌂ &nbsp;Home</button>
+  <button data-page="chat">✦ &nbsp;AI Chat</button>
+  <button data-page="study">▣ &nbsp;Study Tutor</button>
+  <button data-page="quiz">◎ &nbsp;Quiz Practice</button>
+  <button data-page="tools">⌘ &nbsp;Smart Tools</button>
+  <button data-page="settings">⚙ &nbsp;AI Settings</button>
+ </nav>
+ <div class="sidebottom">Made by Athi · Frontend edition<br>Chats and notes stay on this device.</div>
+</aside>
+<main class="main">
+<header class="top"><strong id="pageTitle">Home</strong><div class="topright"><span class="pill" id="modePill">Local demo mode</span><button class="secondary" id="themeBtn">☼ Theme</button></div></header>
+<section class="page active" id="home">
+ <div class="hero"><div class="pill">WELCOME TO YOUR AI WORKSPACE</div><h1>Think bigger with <span class="gradient">ATHI AI.</span></h1><p class="muted">Ask questions, learn difficult topics, practise quizzes and build ideas — in English, Tamil or Tanglish.</p><div class="row"><button onclick="go('chat')">Start chatting ↗</button><button class="secondary" onclick="go('study')">Open Study Tutor</button></div></div>
+ <div class="cards">
+  <div class="card"><div class="icon">🌍</div><h3>Multilingual chat</h3><p class="muted">Type in Tamil script, English or Tanglish. Connect an AI model for natural answers.</p></div>
+  <div class="card"><div class="icon">🎓</div><h3>Study tutor</h3><p class="muted">Get simple explanations, examples and revision notes.</p></div>
+  <div class="card"><div class="icon">🧠</div><h3>Quiz practice</h3><p class="muted">Test your knowledge and check your score.</p></div>
+  <div class="card"><div class="icon">🛠️</div><h3>Smart tools</h3><p class="muted">Calculator, word counter and quick notes.</p></div>
+ </div>
+ <p class="notice" style="margin-top:18px">Important: This is a free frontend website. Local demo answers are built in. To answer like ChatGPT on any topic, connect a compatible AI API in AI Settings. Never publish an API key in a public GitHub website.</p>
+</section>
+<section class="page" id="chat">
+ <h2>✦ Talk to ATHI AI</h2><p class="muted">Ask naturally. Tanglish examples: “photosynthesis na enna?”, “algebra simple ah explain pannu”.</p>
+ <div class="suggestions"><button class="secondary" onclick="quick('Photosynthesis na enna? Simple ah explain pannu')">Explain photosynthesis</button><button class="secondary" onclick="quick('Explain Newton laws with examples')">Newton's laws</button><button class="secondary" onclick="quick('Help me understand algebra')">Algebra help</button></div>
+ <div class="chatbox" id="chatbox"><div class="msg ai"><small>ATHI AI</small>Vanakkam! 👋 Ask me in English, Tamil or Tanglish. For full open-ended AI answers, connect an AI model in Settings.</div></div>
+ <div class="composer"><textarea id="prompt" placeholder="Message ATHI AI... (Enter to send, Shift+Enter for new line)"></textarea><button id="micBtn" class="secondary" title="Voice input">🎙</button><button id="sendBtn">Send ➤</button></div>
+ <div class="row" style="margin-top:9px"><button class="secondary small" id="speakBtn">🔊 Read last answer</button><button class="secondary small" id="clearBtn">Clear chat</button><span class="muted small" id="chatStatus">Ready</span></div>
+</section>
+<section class="page" id="study">
+ <h2>🎓 Study Tutor</h2><p class="muted">Choose a topic and get a simple starter explanation. Connect AI in Settings for explanations on any topic.</p>
+ <div class="field"><label>Topic</label><input id="topic" placeholder="e.g. Photosynthesis, democracy, linear equations"></div>
+ <div class="field"><label>Explain in</label><select id="studyLang"><option>Simple English</option><option>Tamil</option><option>Tanglish</option></select></div>
+ <div class="row"><button id="explainBtn">Explain topic</button><button class="secondary" id="revisionBtn">Make revision points</button></div>
+ <div id="studyAnswer" class="answer">Your explanation will appear here.</div>
+ <div class="field"><label>Paste your lesson text to make quick revision points</label><textarea id="lessonText" placeholder="Paste a paragraph from your notes..."></textarea></div><button id="makeNotes">Create revision points</button><div id="notesAnswer" class="answer">Your revision points will appear here.</div>
+</section>
+<section class="page" id="quiz">
+ <h2>◎ Quiz Practice</h2><p class="muted">A small built-in practice quiz. Questions are not generated by an AI model in demo mode.</p>
+ <div class="card"><div class="pill" id="quizCount">Question 1 / 5</div><h3 id="question">Loading...</h3><div id="options" class="field"></div><div class="row"><button id="checkAnswer">Check answer</button><button class="secondary" id="nextQuestion">Next question</button></div><p id="quizFeedback" class="muted"></p></div>
+</section>
+<section class="page" id="tools">
+ <h2>⌘ Smart Tools</h2><div class="cards">
+ <div class="card"><h3>Calculator</h3><div class="field"><input id="calcInput" placeholder="Example: (25 + 5) * 2"></div><button id="calcBtn">Calculate</button><div class="answer" id="calcAnswer">Result appears here.</div></div>
+ <div class="card"><h3>Word counter</h3><div class="field"><textarea id="countText" placeholder="Paste or type your text..."></textarea></div><div id="countResult" class="muted">0 words · 0 characters</div></div>
+ <div class="card"><h3>Quick notes</h3><div class="field"><textarea id="quickNote" placeholder="Write a note..."></textarea></div><button id="saveNote">Save note</button><div id="noteStatus" class="muted small"></div></div>
+ </div>
+</section>
+<section class="page" id="settings">
+ <h2>⚙ Connect a real AI model</h2>
+ <p>ATHI AI can use a compatible chat-completions API. You need an API provider and internet connection. Provider availability, pricing and free limits vary.</p>
+ <div class="notice">Security warning: putting an API key in browser code or a public website exposes it to visitors. For a public competition deployment, use a small backend/serverless function to keep the key secret. The key below is held only in this browser tab's session and is not uploaded by this page anywhere except to the endpoint you enter.</div>
+ <div class="field"><label>API endpoint</label><input id="apiEndpoint" placeholder="https://your-provider.example/v1/chat/completions"></div>
+ <div class="field"><label>Model name</label><input id="modelName" placeholder="Enter the model ID from your provider"></div>
+ <div class="field"><label>API key (optional for local demo)</label><input id="apiKey" type="password" placeholder="Paste your key for this session only"></div>
+ <div class="row"><button id="saveSettings">Use AI connection</button><button class="secondary" id="forgetSettings">Clear connection</button></div><p class="muted small" id="settingsStatus">Not connected. Local demo mode is active.</p>
+ <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+ <h3>What works without an API?</h3><ul class="muted"><li>Chat interface and built-in example explanations</li><li>Basic study tutor, quiz, calculator, word counter and notes</li><li>Voice input where browser speech recognition is supported</li><li>Read answers aloud using your device's speech engine</li></ul>
+ <h3>What needs a real AI connection?</h3><p class="muted">Open-ended answers like ChatGPT, broad language understanding, custom question solving and fluent responses across many languages.</p>
+</section>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);
+let connected=false,lastAnswer='',quizIndex=0,quizChosen=null,quizChecked=false;
+const quizData=[
+ {q:'Which part of a plant mainly absorbs water from soil?',o:['Flower','Root hairs','Leaf','Fruit'],a:1,e:'Root hairs increase the surface area for absorbing water and minerals.'},
+ {q:'What is the value of 7 × 8?',o:['54','56','64','48'],a:1,e:'7 multiplied by 8 equals 56.'},
+ {q:'Which gas do plants take in for photosynthesis?',o:['Oxygen','Nitrogen','Carbon dioxide','Hydrogen'],a:2,e:'Plants use carbon dioxide and water to make glucose using light energy.'},
+ {q:'What is the capital of Tamil Nadu?',o:['Madurai','Coimbatore','Chennai','Salem'],a:2,e:'Chennai is the capital of Tamil Nadu.'},
+ {q:'Which organ pumps blood around the body?',o:['Lungs','Heart','Kidney','Stomach'],a:1,e:'The heart pumps blood through the circulatory system.'}
+];
+function go(name){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===name));$('pageTitle').textContent=({home:'Home',chat:'AI Chat',study:'Study Tutor',quiz:'Quiz Practice',tools:'Smart Tools',settings:'AI Settings'})[name];}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
+$('themeBtn').onclick=()=>{document.body.classList.toggle('light');localStorage.setItem('athiTheme',document.body.classList.contains('light')?'light':'dark')};
+if(localStorage.getItem('athiTheme')==='light')document.body.classList.add('light');
+function addMsg(text,who='ai'){let d=document.createElement('div');d.className='msg '+who;let s=document.createElement('small');s.textContent=who==='ai'?'ATHI AI':'YOU';d.append(s,document.createTextNode(text));$('chatbox').append(d);$('chatbox').scrollTop=$('chatbox').scrollHeight;if(who==='ai')lastAnswer=text;}
+function localAnswer(q){
+ const s=q.toLowerCase();
+ const tang=s.includes('na enna')||s.includes('simple ah')||s.includes('explain pannu')||s.includes('meaning')||s.includes('eppadi');
+ const bank=[
+  {keys:['photosynthesis','ஒளிச்சேர்க்கை'],en:'Photosynthesis is the process by which green plants use sunlight, water and carbon dioxide to make glucose (food). Oxygen is released. Chlorophyll in leaves absorbs light energy.',ta:'ஒளிச்சேர்க்கை என்பது பச்சைத் தாவரங்கள் சூரிய ஒளி, நீர் மற்றும் கார்பன் டை ஆக்சைடைப் பயன்படுத்தி குளுக்கோஸ் உணவைத் தயாரிக்கும் செயல்முறை. இதில் ஆக்சிஜன் வெளியேறுகிறது.',tl:'Photosynthesis na plants sunlight, water, carbon dioxide use panni food (glucose) prepare panra process. Leaves-la irukkura chlorophyll light energy absorb pannum. Oxygen release aagum.'},
+  {keys:['newton','நியூட்டன்'],en:'Newton’s three laws: 1) An object stays at rest or uniform motion unless an external unbalanced force acts. 2) Force = mass × acceleration (F = ma). 3) Every action has an equal and opposite reaction.',ta:'நியூட்டனின் மூன்று விதிகள்: 1) வெளிப்புற சமநிலையற்ற விசை செயல்படாவிட்டால் பொருள் ஓய்விலோ சீரான இயக்கத்திலோ இருக்கும். 2) விசை = நிறை × முடுக்கம் (F = ma). 3) ஒவ்வொரு செயலுக்கும் சமமான எதிர்வினை உண்டு.',tl:'Newton laws simple ah: 1) Force act aagala na object rest-la irukkum illa same speed-la move aagum. 2) Force = mass × acceleration (F=ma). 3) Every action-ku equal and opposite reaction irukkum.'},
+  {keys:['algebra','linear equation','சமன்பாடு'],en:'Algebra uses letters such as x and y to represent unknown numbers. Example: x + 5 = 12. Subtract 5 from both sides: x = 7. The key idea is to do the same operation to both sides.',ta:'அல்ஜீப்ராவில் தெரியாத எண்களைக் குறிக்க x, y போன்ற எழுத்துகள் பயன்படுகின்றன. உதாரணம்: x + 5 = 12. இரு பக்கங்களிலும் 5-ஐ கழித்தால் x = 7.',tl:'Algebra-la x, y madhiri letters unknown numbers-ku use pannuvom. Example: x + 5 = 12. Rendu side-layum 5 subtract panna x = 7. Main rule: rendu side-layum same operation pannanum.'},
+  {keys:['cell','செல்'],en:'A cell is the basic structural and functional unit of life. The cell membrane controls what enters and leaves. The nucleus contains genetic material and helps control cell activities.',ta:'செல் என்பது உயிரினங்களின் அடிப்படை அமைப்பு மற்றும் செயல்பாட்டு அலகு. செல் சவ்வு பொருட்களின் உள்ளே/வெளியே செல்லுதலைக் கட்டுப்படுத்துகிறது. உட்கருவில் மரபணுப் பொருள் உள்ளது.',tl:'Cell na living things-oda basic building block. Cell membrane ulla veliya pora substances control pannum. Nucleus-la genetic information irukkum; cell activities control panna help pannum.'},
+  {keys:['democracy','ஜனநாயகம்'],en:'Democracy is a form of government in which people choose their representatives through elections. Important ideas include equality, participation, rights and accountability.',ta:'ஜனநாயகம் என்பது மக்கள் தேர்தல் மூலம் தங்கள் பிரதிநிதிகளைத் தேர்ந்தெடுக்கும் ஆட்சி முறை. சமத்துவம், பங்கேற்பு, உரிமைகள் மற்றும் பொறுப்புணர்வு இதன் முக்கிய அம்சங்கள்.',tl:'Democracy na people election moolama representatives choose panra government system. Equality, participation, rights, accountability idhula important.'},
+  {keys:['water cycle','நீர்சுழற்சி'],en:'The water cycle is the continuous movement of water: evaporation (liquid to vapour), condensation (vapour forms clouds), precipitation (rain or snow), and collection.',ta:'நீர்சுழற்சி என்பது நீர் தொடர்ந்து சுற்றிவரும் செயல்முறை: ஆவியாதல், திரவமாதல், மழைப்பொழிவு மற்றும் நீர் சேகரிப்பு.',tl:'Water cycle na water continuous-ah circulate aagura process. Evaporation-la water vapour aagum; condensation-la clouds form aagum; precipitation-la rain varum; apram water collect aagum.'}
+ ];
+ let hit=bank.find(x=>x.keys.some(k=>s.includes(k)));
+ if(hit)return tang?hit.tl:(s.includes('tamil')||s.includes('தமிழ்')?'தமிழ் விளக்கம்:\n'+hit.ta:hit.en);
+ if(/hello|hi|vanakkam|வணக்கம்/.test(s))return 'Vanakkam! I am ATHI AI. Ask me a study question in English, Tamil or Tanglish. For broad ChatGPT-style answers, connect a model in AI Settings.';
+ if(s.includes('who are you'))return 'I am ATHI AI INFINITY, a student-focused AI website project created by Athi. Connect a real AI model in Settings to enable open-ended answers.';
+ return 'I can help with this when connected to an AI model. Open AI Settings and add a compatible API endpoint, model name and key. In free demo mode, try a built-in topic such as photosynthesis, Newton’s laws, algebra, cells, democracy or the water cycle.\n\nTanglish tip: You can ask like “photosynthesis na enna? simple ah explain pannu”.';
+}
+async function ask(){
+ let q=$('prompt').value.trim();if(!q)return;$('prompt').value='';addMsg(q,'user');$('sendBtn').disabled=true;$('chatStatus').textContent='Thinking...';
+ try{
+  let answer;
+  if(connected){
+   const endpoint=sessionStorage.getItem('athiEndpoint'),model=sessionStorage.getItem('athiModel'),key=sessionStorage.getItem('athiKey');
+   const history=[...$('chatbox').querySelectorAll('.msg')].slice(-12).map(m=>({role:m.classList.contains('user')?'user':'assistant',content:m.innerText.replace(/^(YOU|ATHI AI)\n/,'')}));
+   const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',...(key?{Authorization:'Bearer '+key}:{})},body:JSON.stringify({model,messages:[{role:'system',content:'You are ATHI AI, a helpful, accurate and friendly tutor. Answer in the language the user uses. Understand Tamil, English and Tanglish. For school questions, explain step by step in simple language, give examples, and encourage learning. If uncertain, say so.'},...history]})});
+   if(!res.ok)throw new Error('API error '+res.status+' — check endpoint, key, model and provider CORS support.');
+   const data=await res.json();answer=data.choices?.[0]?.message?.content||'The provider returned an unexpected response.';
+  }else answer=localAnswer(q);
+  addMsg(answer);$('chatStatus').textContent=connected?'AI connected':'Local demo';
+ }catch(e){addMsg('Connection problem: '+e.message+'\n\nYou can still use local demo answers.');$('chatStatus').textContent='Connection error';}
+ $('sendBtn').disabled=false;
+}
+$('sendBtn').onclick=ask;$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}});
+function quick(t){$('prompt').value=t;ask()}$('clearBtn').onclick=()=>{$('chatbox').innerHTML='';addMsg('Chat cleared. Ask me something!')};
+$('speakBtn').onclick=()=>{if(lastAnswer&&'speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(lastAnswer))}};
+$('micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('chatStatus').textContent='Voice input not supported in this browser';return}let r=new SR();r.lang='ta-IN';r.onresult=e=>$('prompt').value=e.results[0][0].transcript;r.start();$('chatStatus').textContent='Listening…'};
+$('saveSettings').onclick=()=>{let ep=$('apiEndpoint').value.trim(),mo=$('modelName').value.trim(),key=$('apiKey').value.trim();if(!ep||!mo){$('settingsStatus').textContent='Enter both endpoint and model name.';return}try{new URL(ep)}catch{$('settingsStatus').textContent='Please enter a valid https:// API URL.';return}sessionStorage.setItem('athiEndpoint',ep);sessionStorage.setItem('athiModel',mo);sessionStorage.setItem('athiKey',key);connected=true;$('modePill').textContent='AI connection configured';$('settingsStatus').textContent='Settings saved for this browser tab. Test it in AI Chat.'};
+$('forgetSettings').onclick=()=>{['athiEndpoint','athiModel','athiKey'].forEach(k=>sessionStorage.removeItem(k));connected=false;$('apiKey').value='';$('modePill').textContent='Local demo mode';$('settingsStatus').textContent='Connection cleared.'};
+$('explainBtn').onclick=()=>{$('studyAnswer').textContent=localAnswer($('topic').value+' '+$('studyLang').value.toLowerCase())};
+$('revisionBtn').onclick=()=>{let t=$('topic').value.trim();$('studyAnswer').textContent=t?localAnswer(t)+'\n\nRevision checklist:\n• Learn the definition.\n• Remember the key terms.\n• Write one example.\n• Explain the idea in your own words.':'Enter a topic first.'};
+$('makeNotes').onclick=()=>{let t=$('lessonText').value.trim();if(!t){$('notesAnswer').textContent='Paste some lesson text first.';return}let sentences=t.split(/(?<=[.!?])\s+/).filter(Boolean);$('notesAnswer').textContent=sentences.slice(0,8).map((s,i)=>(i+1)+'. '+s).join('\n')+'\n\nTip: These are extracted sentences, not AI-generated summaries.'};
+function renderQuiz(){let q=quizData[quizIndex];$('quizCount').textContent=`Question ${quizIndex+1} / ${quizData.length}`;$('question').textContent=q.q;$('options').innerHTML='';quizChosen=null;quizChecked=false;$('quizFeedback').textContent='';q.o.forEach((v,i)=>{let l=document.createElement('label');l.style.display='block';let r=document.createElement('input');r.type='radio';r.name='answer';r.value=i;r.style.width='auto';r.onchange=()=>quizChosen=i;l.append(r,document.createTextNode(' '+v));$('options').append(l)})}
+$('checkAnswer').onclick=()=>{if(quizChosen===null){$('quizFeedback').textContent='Choose an answer first.';return}let q=quizData[quizIndex];$('quizFeedback').textContent=(quizChosen===q.a?'Correct! ':'Not quite. ')+q.e;quizChecked=true};
+$('nextQuestion').onclick=()=>{quizIndex=(quizIndex+1)%quizData.length;renderQuiz()};renderQuiz();
+$('calcBtn').onclick=()=>{let v=$('calcInput').value.trim();if(!/^[0-9+\-*/().%\s]+$/.test(v)){$('calcAnswer').textContent='Use numbers and + - * / % ( ) only.';return}try{let result=Function('"use strict";return ('+v+')')();$('calcAnswer').textContent=Number.isFinite(result)?String(result):'Invalid calculation'}catch{$('calcAnswer').textContent='Check your expression.'}};
+$('countText').oninput=()=>{let t=$('countText').value;$('countResult').textContent=t.trim()?t.trim().split(/\s+/).length+' words · '+t.length+' characters': '0 words · 0 characters'};
+$('saveNote').onclick=()=>{localStorage.setItem('athiQuickNote',$('quickNote').value);$('noteStatus').textContent='Saved on this device.'};$('quickNote').value=localStorage.getItem('athiQuickNote')||'';
+</script>
+</body></html>
